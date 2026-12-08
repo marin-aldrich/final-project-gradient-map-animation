@@ -19,6 +19,7 @@ from moviepy.editor import ImageSequenceClip
     #https://docs.python.org/3/library/os.html
     #https://docs.python.org/3/library/tkinter.html
     #https://zulko.github.io/moviepy/reference/reference/moviepy.video.io.ImageSequenceClip.html#module-moviepy.video.io.ImageSequenceClip
+    #https://docs.python.org/3/builtins/functions.html#enumerate
     #https://stackoverflow.com/questions/71581267/apply-a-color-map-gradient-map-to-an-image-using-python
 
 
@@ -71,9 +72,18 @@ image_files.sort()
    
 print("Which resolution would you like?")
  #user option to choose target resolution (480p, 720p, 1880p)
+ #for loop and dictionary 
 
 
 #Gradient Map
+#hex codes?
+#rbg?
+gradient = {
+    "1": ("Greyscale", [None]),
+    "2": ("Warm", ["#3D0c02", "#8B1A0A", "#C43A1A"]),
+    "3": ("Cool",, ["#03060D", "#2D4D59", "#6593A6"])
+}
+
 def apply_gradient():
     #use the 0-255# for the colors
     # Turn image sequence into greyscale
@@ -91,7 +101,7 @@ def apply_gradient():
 #   clip = mpy.ImageSequenceClip(aurora_480p, fps=24)
 #   clip.write_videofile('aurora_480p.mp4')
 #   clip.close()
-
+clip = mpy.ImageSequenceClip(XXX, fps=24)
 clip = ImageSequenceClip()
 clip.write_videofile()
 
