@@ -42,9 +42,14 @@ from moviepy.editor import ImageSequenceClip
         # an existing directory (false by default)
 
 def main():
-    root = tk.Tk()
+    root = tk.Tk() 
+    #open window 
+    #title - the title of the window
+    initial_image_seq = filedialog.askdirectory(title="Select the folder with your image sequence")
 
-    initial_image_seq = filedialog.askdirectory()
+    #https://docs.python.org/3/library/dialog.html
+    
+
 
 #make sure the sequence is in order -- .sort -- accept png, jpg, jpeg?
 # just link in sequencing nasa 
@@ -55,10 +60,18 @@ def main():
 #accepted_img_extensions = png, jpg, jpeg, tiff
 
 #open list [ ] -- where new images will go 
+extensions = [".png", ".jpg", ".jpeg", ".tiff"]
 image_files = []
-
+for ext in extensions:
+    image_files.extend(glob.glob(os.path.join(initial_image_seq)))
+    #https://docs.python.org/3/tutorial/datastructures.html 
+image_files.sort()
+#make sure images are in correct sequence/order
 #resize image sequence w/PIL
-    #user option to choose target resolution (480p, 720p, 1880p)
+   
+print("Which resolution would you like?")
+ #user option to choose target resolution (480p, 720p, 1880p)
+
 
 #Gradient Map
 def apply_gradient():
@@ -66,6 +79,12 @@ def apply_gradient():
     # Turn image sequence into greyscale
     greyscale_img = 
     # apply gradient map (make optional? or make 2 or three diff maps to choose from)
+
+#lists
+    #houses = ["GRYFFINDOR","RAVENCLAW","HUFFLEPUFF","SLYTHERIN"]
+    #idx = random.randrange(len(houses))
+    #return houses[idx]
+
 
 #Turn resized and gradientmapped image sequence into video w/moviepy
 ## kind of like in aurora lab 
