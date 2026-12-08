@@ -1,12 +1,12 @@
 import matplotlib
 matplotlib.use("Agg") #non-interactive backends
-import matplotlib as mplcolors
-from matplotlib.colors import LinearSegmentedColormap #for gradient map
+import matplotlib.colors as mcolors
+#from matplotlib.colors import LinearSegmentedColormap #for gradient map
 import glob
 import os
 import tkinter as tk #for user interface
 from tkinter import filedialog
-from moviepy.editor import ImageSequenceClip
+#from moviepy.editor import ImageSequenceClip
 from moviepy.video.io.ImageSequenceClip import ImageSequenceClip
 #import moviepy.editor as mpy
 import numpy as np
@@ -49,7 +49,7 @@ from PIL import Image
 resolutions = {
     "1":("480p", (854, 480)),
     "2":("720p", (1280, 720)),
-    "3":("1080p", (1920, 1080))
+    "3":("1080p", (1920, 1080)),
 }
 
 gradient = {
@@ -63,28 +63,28 @@ gradient = {
 #https://numpy.org/doc/stable/reference/generated/numpy.linspace.html
 #inserted create lut from test code
 def create_lut(color):
-    cmap = mplcolors.LinearSegmentedColormap.from_list("gradient", color, N=255)
-    lut = (cmap(np.linspace(0, 1, 255))[:, :3] * 255).astype(np.unit8)
-
+    cmap = mcolors.LinearSegmentedColormap.from_list("gradient", color, N=256)
+    lut = (cmap(np.linspace(0, 1, 256))[:, :3] * 255).astype(np.uint8)
+    return lut
 
 def apply_gradient(greyscale_img, lut):
-    #use the 0-255# for the colors
-    greyscale_array = np.array(greyscale_img, lut)
-    RBG_array = lut[greyscale_array]
-    return Image.fromarray(RBG_array, mode="RBG")
+    greyscale_array = np.array(greyscale_img)
+    RGB_array = lut[greyscale_array]
+    return Image.fromarray(RGB_array, mode="RGB")
 
 
 
 
 def main():
     root = tk.Tk() 
+    root.withdraw()
     #open window 
     #title - the title of the window
     initial_image_seq = filedialog.askdirectory(title="Select the folder with your image sequence")
     #https://docs.python.org/3/library/dialog.html
     
 #open list [ ] -- where new images will go 
-    extensions = [".png", ".jpg", ".jpeg", ".tiff"]
+    extensions = ["*.png", "*.jpg", "*.jpeg", "*.tiff"]
     image_files = []
     for ext in extensions:
         image_files.extend(glob.glob(os.path.join(initial_image_seq, ext)))
@@ -97,24 +97,40 @@ def main():
     chosen_resolution = input("Select Resolution by entering 1, 2, or 3: ").strip()
     resolution_label, chosen_size = resolutions.get(chosen_resolution, resolutions["2"])
 
-print("Which color map would you like? ")
-for key, (label, _) in gradient.items():
-    print(f" {key}: {label}")
+    print("Which color map would you like? ")
+    for key, (label, _) in gradient.items():
+        print(f" {key}: {label}")
     choose_gradient = input("Slect colors by entering 1, 2, or 3:").strip()
-    gradient_label, graident_color = gradient.get(choose_gradient, gradient["1"])
+    gradient_label, gradient_color = gradient.get(choose_gradient, gradient["1"])
 
-processd_images = []
-for i, path in enumerate(image_files):
-    with Image.open(path) as img:
-        resize = img.resize(chosen_size, Image.Resampling.LANCZOS)
-        #https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.Resampling.LANCZOS
-        grey = resized.convert("L")
-        
-    clip = mpy.ImageSequenceClip(XXX, fps=24)
-    clip = ImageSequenceClip()
-    clip.write_videofile()
+    lut = create_lut(gradient_color) if gradient_color else None
+
+    processd_images = []
+    for i, path in enumerate(image_files):
+        with Image.open(path) as img:
+            resize = img.resize(chosen_size, Image.Resampling.LANCZOS)
+            #https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.Resampling.LANCZOS
+            grey = resize.convert("L")
+
+            if lut is not None:
+                final_img = apply_gradient(grey, lut)
+            else:
+                final_img = grey.convert("RGB")
+
+            processd_images.append(np.array(final_img))
+
+    output_file = f"output_{resolution_label}.mp4"
+    output_file_path = os.path.join(initial_image_seq, output_file)
+
+
+    #clip = mpy.ImageSequenceClip(XXX, fps=24)
+    clip = ImageSequenceClip(processd_images, fps=24)
+    clip.write_videofile(output_file_path)
+    print("Video Complete!")
    
 
+if __name__ == "__main__":
+    main()
 
 
 
