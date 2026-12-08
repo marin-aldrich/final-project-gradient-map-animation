@@ -91,15 +91,25 @@ def main():
     #https://docs.python.org/3/tutorial/datastructures.html 
     image_files.sort()
 
-    print("Which resolution would you like?")
+    print("Which resolution would you like? ")
     for key, (label, dimensions) in resolutions.items():
         print(f" {key}: {label} ({dimensions[0]}x{dimensions[1]})")
     chosen_resolution = input("Select Resolution by entering 1, 2, or 3: ").strip()
- #user option to choose target resolution (480p, 720p, 1880p)
- #for loop and dictionary 
+    resolution_label, chosen_size = resolutions.get(chosen_resolution, resolutions["2"])
 
-#make sure images are in correct sequence/order
-#resize image sequence w/PIL
+print("Which color map would you like? ")
+for key, (label, _) in gradient.items():
+    print(f" {key}: {label}")
+    choose_gradient = input("Slect colors by entering 1, 2, or 3:").strip()
+    gradient_label, graident_color = gradient.get(choose_gradient, gradient["1"])
+
+processd_images = []
+for i, path in enumerate(image_files):
+    with Image.open(path) as img:
+        resize = img.resize(chosen_size, Image.Resampling.LANCZOS)
+        #https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.Resampling.LANCZOS
+        grey = resized.convert("L")
+        
     clip = mpy.ImageSequenceClip(XXX, fps=24)
     clip = ImageSequenceClip()
     clip.write_videofile()
