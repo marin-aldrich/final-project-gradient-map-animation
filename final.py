@@ -70,6 +70,16 @@ image_files.sort()
 #make sure images are in correct sequence/order
 #resize image sequence w/PIL
    
+
+
+resolutions = {
+
+    "1":("480p", (854, 480)),
+    "2":("720p", (1280, 720)),
+    "3":("1080p", (1920, 1080))
+
+
+}
 print("Which resolution would you like?")
  #user option to choose target resolution (480p, 720p, 1880p)
  #for loop and dictionary 
@@ -79,7 +89,7 @@ print("Which resolution would you like?")
 #hex codes?
 #rbg?
 gradient = {
-    "1": ("Greyscale", [None]),
+    "1": ("Greyscale", None),
     "2": ("Warm", ["#3D0c02", "#8B1A0A", "#C43A1A"]),
     "3": ("Cool",, ["#03060D", "#2D4D59", "#6593A6"])
 }
