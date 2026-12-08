@@ -1,13 +1,17 @@
-from PIL import Image
-import glob
-import os
-#import moviepy.editor as mpy
-import tkinter as tk #for user interface
-from tkinter import filedialog
-import numpy as np 
 import matplotlib
 matplotlib.use("Agg") #non-interactive backends
 import matplotlib as mplcolors
+import glob
+import os
+import tkinter as tk #for user interface
+from tkinter import filedialog
+from moviepy.video.io.ImageSequenceClip import ImageSequenceClip
+#import moviepy.editor as mpy
+import numpy as np
+from PIL import Image
+
+
+
 from matplotlib.colors import LinearSegmentedColormap #for gradient map
 from moviepy.editor import ImageSequenceClip
 
@@ -20,6 +24,7 @@ from moviepy.editor import ImageSequenceClip
     #https://docs.python.org/3/library/tkinter.html
     #https://zulko.github.io/moviepy/reference/reference/moviepy.video.io.ImageSequenceClip.html#module-moviepy.video.io.ImageSequenceClip
     #https://docs.python.org/3/builtins/functions.html#enumerate
+    #https://pillow.readthedocs.io/en/stable/reference/ImageFilter.html
     #https://stackoverflow.com/questions/71581267/apply-a-color-map-gradient-map-to-an-image-using-python
 
 
@@ -64,7 +69,7 @@ def main():
 extensions = [".png", ".jpg", ".jpeg", ".tiff"]
 image_files = []
 for ext in extensions:
-    image_files.extend(glob.glob(os.path.join(initial_image_seq)))
+    image_files.extend(glob.glob(os.path.join(initial_image_seq, ext)))
     #https://docs.python.org/3/tutorial/datastructures.html 
 image_files.sort()
 #make sure images are in correct sequence/order
@@ -73,12 +78,9 @@ image_files.sort()
 
 
 resolutions = {
-
     "1":("480p", (854, 480)),
     "2":("720p", (1280, 720)),
     "3":("1080p", (1920, 1080))
-
-
 }
 print("Which resolution would you like?")
  #user option to choose target resolution (480p, 720p, 1880p)
@@ -91,16 +93,19 @@ print("Which resolution would you like?")
 gradient = {
     "1": ("Greyscale", None),
     "2": ("Warm", ["#3D0c02", "#8B1A0A", "#C43A1A"]),
-    "3": ("Cool",, ["#03060D", "#2D4D59", "#6593A6"])
+    "3": ("Cool", ["#03060D", "#2D4D59", "#6593A6"])
 }
 
-def apply_gradient():
+def apply_gradient(greyscale_img, lut):
     #use the 0-255# for the colors
     # Turn image sequence into greyscale
-    greyscale_img = 
+   
+    greyscale_array = np.array(greyscale_img, lut)
+    RBG_array = lut(greyscale_array)
+    return Image.fromarray(RBG_array, mode="RBG")
     # apply gradient map (make optional? or make 2 or three diff maps to choose from)
 
-#lists
+#list
     #houses = ["GRYFFINDOR","RAVENCLAW","HUFFLEPUFF","SLYTHERIN"]
     #idx = random.randrange(len(houses))
     #return houses[idx]
